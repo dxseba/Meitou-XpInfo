@@ -1,0 +1,1 @@
+Russian interface and messages (beta). Select Russian in the Meitou launcher and restart. English fallback for untranslated text. Includes source code. AI-assisted translation.

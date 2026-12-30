@@ -1,0 +1,79 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Precision Shooting"
+msgstr "Точная стрельба"
+
+msgid "Weapon Smith"
+msgstr "Оружейник"
+
+msgid "Armour Smith"
+msgstr "Бронник"
+
+msgid "Bow Smith"
+msgstr "Боу Смит"
+
+msgid "Field Medic"
+msgstr "Полевой врач"
+
+msgid "Enable XP Info"
+msgstr "Включить XP Info"
+
+msgid "Rising text over your characters as they gain experience, and XP bars in the character panel."
+msgstr "Растущий текст над вашими персонажами, когда они получают опыт, и XP-бары в панели персонажей."
+
+msgid "XP gain text"
+msgstr "XP Получить текст"
+
+msgid "Show '+N% Skill' as experience comes in."
+msgstr "Покажите «+N% мастерство» по мере поступления опыта."
+
+msgid "Level-up text"
+msgstr "Выравнивающий текст"
+
+msgid "Show 'Skill N' when a skill levels."
+msgstr "Показать «Навык N», когда уровень мастерства"
+
+msgid "Announce gains over %"
+msgstr "Объявить о приросте свыше %"
+
+msgid "Gains below this share of a level are summed until they reach it."
+msgstr "Прибыль ниже этой доли уровня суммируется до тех пор, пока она не достигнет его."
+
+msgid "Announce at most every (s)"
+msgstr "Объявляйте, самое большее (s)"
+
+msgid "A skill's gain is announced at most this often."
+msgstr "Навык мастерства объявляется в лучшем случае так часто."
+
+msgid "Seconds"
+msgstr "Секунды"
+
+msgid "How long a label stays."
+msgstr "Как долго держится этикетка"
+
+msgid "XP bars in panel"
+msgstr "XP-бары в панели"
+
+msgid "The character panel lists the skills the character is training, with a bar of each level's progress."
+msgstr "На панели персонажей перечислены навыки, которые персонаж тренирует, с планкой прогресса каждого уровня."
+
+msgid "Most bars at once"
+msgstr "Большинство баров сразу"
+
+msgid "At most this many skills, those that gained XP most recently, and as many as fit in the panel."
+msgstr "В лучшем случае это много навыков, тех, которые приобрели XP совсем недавно, и столько же, сколько уместилось в панели."
+
+msgid "Keep a bar for (s)"
+msgstr "Держите бар для (s)"
+
+msgid "A skill's bar stays this long after its last XP gain."
+msgstr "Бар мастерства остается так долго после последнего выигрыша XP."
+
+msgid "Verbose log"
+msgstr "Вербальный бревно"
+
+msgid "Writes the settings and every XP label to the log."
+msgstr "Записывает настройки и каждую этикетку XP в журнал."

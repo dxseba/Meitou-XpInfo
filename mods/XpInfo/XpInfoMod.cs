@@ -17,6 +17,7 @@ public sealed class XpInfoMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         var settings = new XpSettings();
         s_translate = context.Tr;
         context.AddSettings(settings);
