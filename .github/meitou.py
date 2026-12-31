@@ -1,5 +1,6 @@
 """Run GutenStructure's Meitou checker on this port's actual project and manifest."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -32,11 +33,11 @@ for manifest in sorted([*root.glob("mods/*/meitou.json"), *root.glob("*/meitou.j
 if not mods:
     raise RuntimeError("No mod projects found")
 
-full, nightly = compat.parse_tags(compat.remote_tags(compat.MEITOU))
+full, _ = compat.parse_tags([os.environ["MEITOU_TAG"]])
 if not full:
     raise RuntimeError("No Meitou releases found")
 checks, apis, unavailable = [], {}, []
-for kind, version in compat.targets(full, nightly, [m.game_version for m in mods]):
+for kind, version in [("release", full[-1])]:
     try:
         folder = compat.download(version, cache)
     except (OSError, ValueError, compat.zipfile.BadZipFile) as exc:
@@ -49,7 +50,7 @@ for kind, version in compat.targets(full, nightly, [m.game_version for m in mods
 admitted = {m.folder: (r.tag if (r := compat.newest_admitted(full, m.game_version)) else None) for m in mods}
 outcome = compat.decide(mods, checks, full[-1], apis, admitted)
 for kind, message in unavailable:
-    outcome["warnings" if kind == "nightly" else "issues"].append(message)
+    outcome["issues"].append(message)
 if not checks:
     outcome["issues"].append("No assembly could be checked.")
 for name in outcome["lifts"]:

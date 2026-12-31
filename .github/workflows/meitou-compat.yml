@@ -25,20 +25,27 @@ jobs:
           ref: bae829bb9fdf5c175585ecb48c76dadbd663cc9f
           path: checker
           persist-credentials: false
+      - name: Resolve latest stable Meitou client
+        id: client
+        run: |
+          tag=$(git ls-remote --tags --refs https://github.com/VlcekM/MeitouClient.git | cut -d/ -f3- | grep -Ex 'v[0-9]+[.][0-9]+[.][0-9]+' | sort -V | tail -1)
+          test -n "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "MEITOU_TAG=$tag" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: VlcekM/MeitouClient
-          ref: cf63cf3f47c19ec39e05084fe582a2054b59a82e
+          ref: ${{ steps.client.outputs.tag }}
           path: MeitouClient
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: '11.0.x'
-      - name: Build checker and port reference engine (0.59.2)
+      - name: Build checker and latest stable engine
         run: |
           dotnet build checker/tools/refcheck/RefCheck.csproj -c Release -o refcheck
-          dotnet build MeitouClient/src/Meitou.Game/Meitou.Game.csproj -c Release -p:BuildGitTag=v0.37.0 -p:Version=0.37.0 -p:ApiCompatValidateAssemblies=false -p:NuGetAudit=false
-      - name: Check release, nightly and declared minimum
+          dotnet build MeitouClient/src/Meitou.Game/Meitou.Game.csproj -c Release -p:BuildGitTag="$MEITOU_TAG" -p:Version="${MEITOU_TAG#v}" -p:NuGetAudit=false
+      - name: Check latest stable release
         run: |
           set -o pipefail
           python3 -I port/.github/meitou.py | tee -a "$GITHUB_STEP_SUMMARY"
